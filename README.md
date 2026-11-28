@@ -1,25 +1,52 @@
 # TaskManager
 
-A RESTful Task Management API developed using **Python, FastAPI, SQLAlchemy, and SQLite**.
+A RESTful Task Management API built using **Python, FastAPI, SQLAlchemy, and SQLite**.
 
-The project demonstrates backend application development, REST API design, database integration, and persistent data management through a simple task management system.
+## About the Project
 
-## Overview
+TaskManager is a hands-on backend development project built to explore how real-world software applications are structured and how their components communicate with each other.
 
-TaskManager provides API endpoints to create, retrieve, and update tasks. It uses FastAPI to handle HTTP requests, SQLAlchemy for database operations, and SQLite for persistent data storage.
+The project focuses on understanding backend architecture, REST API development, database integration, and data persistence through a simple task management system.
 
-The application follows a modular structure that separates API logic, database connectivity, and data models.
+Rather than focusing only on writing code, the development process emphasizes understanding the purpose of each component, how API requests are processed, how databases interact with the backend, and how different parts of an application work together.
+
+## Project Motivation
+
+This project was developed as a practical learning experience to build a strong understanding of software development fundamentals, particularly:
+
+- Understanding client-server architecture and request-response cycles.
+- Learning how REST APIs are designed and implemented.
+- Understanding how a backend communicates with a database.
+- Exploring SQLAlchemy and Object Relational Mapping (ORM).
+- Understanding data persistence and CRUD operations.
+- Learning how different files and modules are organized in a backend application.
+- Understanding how individual components integrate to form a working application.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend development |
-| FastAPI | REST API framework |
-| SQLAlchemy | Object Relational Mapping (ORM) |
-| SQLite | Database management |
+| Python | Backend programming |
+| FastAPI | REST API development |
+| SQLAlchemy | Database interaction and ORM |
+| SQLite | Persistent data storage |
 | Uvicorn | ASGI server |
 | Swagger UI | API documentation and testing |
+
+## Application Architecture
+
+```text
+       HTTP Requests
+             |
+             v
+       FastAPI Backend
+             |
+             v
+          SQLAlchemy
+             |
+             v
+       SQLite Database
+```
 
 ## Project Structure
 
@@ -37,24 +64,6 @@ TaskManager/
 └── README.md
 ```
 
-## Application Architecture
-
-```text
-       HTTP Requests
-             |
-             v
-       FastAPI Backend
-             |
-             v
-          SQLAlchemy
-             |
-             v
-       SQLite Database
-             |
-             v
-          tasks.db
-```
-
 ## API Endpoints
 
 | HTTP Method | Endpoint | Description |
@@ -64,19 +73,17 @@ TaskManager/
 | GET | `/tasks` | Retrieve all tasks |
 | PUT | `/tasks/{task_id}` | Update task status |
 
-## Database Design
+## Database
 
-The application uses SQLite for persistent storage.
+The application uses SQLite for persistent data storage, with SQLAlchemy managing database interactions.
 
 **Table: `tasks`**
 
-| Column | Data Type | Description |
-|---|---|---|
-| id | Integer | Unique task identifier |
-| title | String | Task title |
-| status | String | Task status (default: Pending) |
-
-SQLAlchemy manages database interactions, while SQLite stores task records locally.
+| Column | Description |
+|---|---|
+| id | Unique task identifier |
+| title | Task title |
+| status | Task status (Pending by default) |
 
 ## Installation and Execution
 
@@ -105,7 +112,7 @@ python -m venv venv
 pip install fastapi uvicorn sqlalchemy
 ```
 
-**5. Start the application**
+**5. Run the application**
 
 ```bash
 python -m uvicorn backend.main:app --reload
@@ -113,9 +120,13 @@ python -m uvicorn backend.main:app --reload
 
 ## API Documentation
 
-FastAPI automatically generates interactive API documentation.
+Once the application is running:
 
-Once the server is running, access:
+- Swagger UI: http://127.0.0.1:8000/docs
+- ReDoc: http://127.0.0.1:8000/redoc
 
-- **Swagger UI:** http://127.0.0.1:8000/docs
-- **ReDoc:** http://127.0.0.1:8000/redoc
+---
+
+**Key Takeaway**
+
+TaskManager represents a practical exploration of backend engineering, focusing on understanding application architecture, API communication, database management, and the integration of different software components into a functional system.
