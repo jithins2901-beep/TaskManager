@@ -1,5 +1,5 @@
-from fastapi import FastAPI, Depends, HTTPException
-from pydantic import BaseModel
+from fastapi import FastAPI, Depends, HTTPException, status
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from backend.database import engine, Base, get_db
@@ -11,7 +11,7 @@ Base.metadata.create_all(bind=engine)
 
 
 class TaskCreate(BaseModel):
-    title: str
+    title: str = Field(min_length=1, max_length=100)
 
 class TaskUpdate(BaseModel):
     status: str
@@ -21,7 +21,7 @@ def home():
     return {"message": "Task Manager Backend"}
 
 
-@app.post("/tasks")
+@app.post("/tasks", status_code=status.HTTP_201_CREATED)
 def create_task(task: TaskCreate, db: Session = Depends(get_db)):
     new_task = models.Task(title=task.title)
 
@@ -74,3 +74,17 @@ def update_task(
         "title": db_task.title,
         "status": db_task.status
     }
+
+@app.delete("/tasks/{task_id}")
+def delete_task(task_id: int, db: Session = Depends(get_db)):
+    db_task = db.query(models.Task).filter(
+        models.Task.id == task_id
+    ).first()
+
+    if db_task is None:
+        raise HTTPException(status_code=404, detail="Task not found")
+
+    db.delete(db_task)
+    db.commit()
+
+    return {"message": "Task deleted successfully"}

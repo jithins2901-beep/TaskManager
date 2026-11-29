@@ -109,7 +109,7 @@ python -m venv venv
 **4. Install dependencies**
 
 ```bash
-pip install fastapi uvicorn sqlalchemy
+pip install -r requirements.txt
 ```
 
 **5. Run the application**
